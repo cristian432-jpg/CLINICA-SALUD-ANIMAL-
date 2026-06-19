@@ -1,0 +1,53 @@
+<form class="card card-soft bg-white p-4" [formGroup]="form" (ngSubmit)="registrar()">
+  <h2 class="h4 mb-3"><i class="bi bi-heart-pulse me-2 text-success"></i>Nueva mascota</h2>
+
+  <div class="row g-3">
+    <div class="col-md-7">
+      <label class="form-label required">Nombre</label>
+      <input class="form-control" formControlName="nombre" placeholder="Ej. Luna">
+      <div class="invalid-feedback d-block"
+           *ngIf="form.controls.nombre.touched && form.controls.nombre.errors?.['required']">
+        El nombre es obligatorio.
+      </div>
+    </div>
+    <div class="col-md-5">
+      <label class="form-label required">Especie</label>
+      <select class="form-select" formControlName="especie">
+        <option *ngFor="let e of especies" [value]="e">{{ e }}</option>
+      </select>
+    </div>
+  </div>
+
+  <div class="row g-3 mt-1">
+    <div class="col-md-7">
+      <label class="form-label required">Raza</label>
+      <input class="form-control" formControlName="raza" placeholder="Ej. Labrador">
+    </div>
+    <div class="col-md-5">
+      <label class="form-label required">Fecha de nacimiento</label>
+      <input class="form-control" type="date" formControlName="fechaNacimiento" [max]="hoy">
+    </div>
+  </div>
+
+  <div class="mb-3 mt-3">
+    <label class="form-label required">Propietario</label>
+    <input class="form-control" formControlName="propietario" placeholder="Nombre completo">
+    <div class="invalid-feedback d-block"
+         *ngIf="form.controls.propietario.touched && form.controls.propietario.errors?.['required']">
+      El nombre del propietario es obligatorio.
+    </div>
+  </div>
+
+  <div class="mb-3">
+    <label class="form-label required">Teléfono</label>
+    <input class="form-control" formControlName="telefono" placeholder="9 dígitos" maxlength="9">
+    <div class="invalid-feedback d-block"
+         *ngIf="form.controls.telefono.touched && form.controls.telefono.errors?.['pattern']">
+      Ingresa un teléfono de 9 dígitos.
+    </div>
+  </div>
+
+  <button class="btn btn-vet w-100 mt-2" type="submit">
+    <i class="bi bi-plus-circle me-2"></i>Registrar mascota
+  </button>
+</form>

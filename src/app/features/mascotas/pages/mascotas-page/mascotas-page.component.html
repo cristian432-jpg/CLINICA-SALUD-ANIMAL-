@@ -1,0 +1,50 @@
+<div class="page-intro d-flex flex-column flex-lg-row justify-content-between gap-3 align-items-lg-end mb-4">
+  <div>
+    <span class="badge badge-soft mb-2">Módulo de mascotas</span>
+    <h1 class="h2 fw-bold mb-1">Registro de pacientes</h1>
+    <p class="text-secondary mb-0">Administra mascotas, propietarios y datos de contacto de forma clara.</p>
+  </div>
+  <a class="btn btn-outline-success" routerLink="/citas">
+    <i class="bi bi-calendar-check me-2"></i>Ver agenda
+  </a>
+</div>
+
+<div class="row g-3 mb-4" *ngIf="resumen$ | async as resumen">
+  <div class="col-md-3 col-6">
+    <div class="metric-card"><span>Total</span><strong>{{ resumen.total }}</strong><small>pacientes</small></div>
+  </div>
+  <div class="col-md-3 col-6">
+    <div class="metric-card"><span>Perros</span><strong>{{ resumen.perros }}</strong><small>registrados</small></div>
+  </div>
+  <div class="col-md-3 col-6">
+    <div class="metric-card"><span>Gatos</span><strong>{{ resumen.gatos }}</strong><small>registrados</small></div>
+  </div>
+  <div class="col-md-3 col-6">
+    <div class="metric-card"><span>Otros</span><strong>{{ resumen.otros }}</strong><small>especies</small></div>
+  </div>
+</div>
+
+<div class="alert alert-success" *ngIf="mensaje">
+  <i class="bi bi-check-circle me-2"></i>{{ mensaje }}
+</div>
+
+<div class="row g-4">
+  <div class="col-lg-5">
+    <app-registro-mascota (mascotaRegistrada)="registrar($event)"></app-registro-mascota>
+  </div>
+  <div class="col-lg-7">
+    <ng-container *ngIf="mascotas$ | async as mascotas">
+      <app-empty-state
+        *ngIf="!mascotas.length"
+        title="Sin mascotas registradas"
+        message="Completa el formulario para agregar la primera mascota."
+        icon="bi-heart-pulse">
+      </app-empty-state>
+      <app-mascota-card
+        *ngFor="let mascota of mascotas; trackBy: trackByMascota"
+        [mascota]="mascota"
+        (eliminar)="eliminar($event)">
+      </app-mascota-card>
+    </ng-container>
+  </div>
+</div>

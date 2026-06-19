@@ -1,0 +1,57 @@
+<div class="page-intro d-flex flex-column flex-lg-row justify-content-between gap-3 align-items-lg-end mb-4">
+  <div>
+    <span class="badge badge-soft mb-2">Módulo de citas</span>
+    <h1 class="h2 fw-bold mb-1">Agenda de citas</h1>
+    <p class="text-secondary mb-0">Visualiza horarios, registra citas y controla prioridades sin cruces.</p>
+  </div>
+  <a class="btn btn-outline-success" routerLink="/historial"><i class="bi bi-journal-medical me-2"></i>Historial</a>
+</div>
+
+<div class="row g-3 mb-4" *ngIf="resumen$ | async as resumen">
+  <div class="col-md-3 col-6">
+    <div class="metric-card"><span>Total</span><strong>{{ resumen.total }}</strong><small>citas</small></div>
+  </div>
+  <div class="col-md-3 col-6">
+    <div class="metric-card"><span>Programadas</span><strong>{{ resumen.programadas }}</strong><small>por atender</small></div>
+  </div>
+  <div class="col-md-3 col-6">
+    <div class="metric-card"><span>Urgentes</span><strong>{{ resumen.urgentes }}</strong><small>prioridad alta</small></div>
+  </div>
+  <div class="col-md-3 col-6">
+    <div class="metric-card"><span>Atendidas</span><strong>{{ resumen.atendidas }}</strong><small>completadas</small></div>
+  </div>
+</div>
+
+<div class="alert alert-success" *ngIf="mensaje"><i class="bi bi-check-circle me-2"></i>{{ mensaje }}</div>
+<div class="alert alert-danger" *ngIf="error"><i class="bi bi-exclamation-triangle me-2"></i>{{ error }}</div>
+
+<app-calendario-citas
+  *ngIf="citas$ | async as citas"
+  [citas]="citas"
+  (diaSeleccionado)="filtrarPorDia($event)">
+</app-calendario-citas>
+
+<div class="row g-4 mt-1">
+  <div class="col-lg-5">
+    <app-cita-form
+      *ngIf="mascotas$ | async as mascotas"
+      [mascotas]="mascotas"
+      (citaCreada)="agendar($event)">
+    </app-cita-form>
+  </div>
+  <div class="col-lg-7">
+    <ng-container *ngIf="citasView$ | async as citasView">
+      <app-empty-state
+        *ngIf="!citasView.length"
+        title="Sin citas registradas"
+        message="Agenda la primera cita para visualizarla aquí."
+        icon="bi-calendar-x">
+      </app-empty-state>
+      <app-cita-card
+        *ngFor="let item of citasView; trackBy: trackByCita"
+        [item]="item"
+        (estadoCambiado)="cambiarEstado($event)">
+      </app-cita-card>
+    </ng-container>
+  </div>
+</div>

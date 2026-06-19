@@ -1,0 +1,37 @@
+<article class="card card-soft bg-white mb-3">
+  <div class="card-body">
+    <div class="d-flex justify-content-between align-items-start">
+      <div class="d-flex gap-3 align-items-center">
+        <div class="mascota-avatar">
+          <i class="bi {{ icono }} fs-4"></i>
+        </div>
+        <div>
+          <h3 class="h5 mb-0">{{ mascota.nombre }}</h3>
+          <p class="text-secondary small mb-0">{{ mascota.especie }} · {{ mascota.raza }}</p>
+        </div>
+      </div>
+      <span class="badge badge-soft">{{ calcularEdad() }}</span>
+    </div>
+
+    <hr class="my-3">
+
+    <div class="row g-2 small text-secondary">
+      <div class="col-md-6"><i class="bi bi-person me-1"></i><strong>Propietario:</strong> {{ mascota.propietario }}</div>
+      <div class="col-md-6"><i class="bi bi-telephone me-1"></i><strong>Tel:</strong> {{ mascota.telefono }}</div>
+    </div>
+
+    <div class="d-flex gap-2 mt-3 flex-wrap">
+      <a class="btn btn-outline-success btn-sm" [routerLink]="['/historial', mascota.id]">
+        <i class="bi bi-journal-medical me-1"></i>Ver historial
+      </a>
+      <a class="btn btn-outline-primary btn-sm" routerLink="/citas">
+        <i class="bi bi-calendar-plus me-1"></i>Agendar cita
+      </a>
+      <button class="btn btn-outline-danger btn-sm ms-auto" type="button"
+              title="Eliminar mascota"
+              (click)="eliminar.emit(mascota.id)">
+        <i class="bi bi-trash"></i>
+      </button>
+    </div>
+  </div>
+</article>

@@ -1,0 +1,27 @@
+<article class="card card-soft mb-3" [appResaltarProxima]="item.cita.fechaHora" [estado]="item.cita.estado">
+  <div class="card-body">
+    <div class="d-flex justify-content-between gap-3 flex-wrap">
+      <div>
+        <h3 class="h5 mb-1">{{ item.mascota?.nombre || 'Mascota no encontrada' }}</h3>
+        <p class="text-secondary small mb-2">{{ item.cita.fechaHora | fechaClinica }} · {{ item.cita.veterinario }}</p>
+      </div>
+      <span class="badge align-self-start" [ngClass]="{
+        'text-bg-success': item.cita.estado === estadoCita.Programada,
+        'text-bg-primary': item.cita.estado === estadoCita.Atendida,
+        'text-bg-secondary': item.cita.estado === estadoCita.Cancelada
+      }">{{ item.cita.estado | estadoCita }}</span>
+    </div>
+
+    <p class="mb-2">{{ item.cita.motivo }}</p>
+    <span class="badge text-bg-warning" *ngIf="item.cita.prioridad === 'Urgente'">Prioridad urgente</span>
+
+    <div class="d-flex gap-2 mt-3" *ngIf="item.cita.estado === estadoCita.Programada">
+      <button class="btn btn-outline-primary btn-sm" type="button" (click)="estadoCambiado.emit({ id: item.cita.id, estado: estadoCita.Atendida })">
+        Marcar atendida
+      </button>
+      <button class="btn btn-outline-secondary btn-sm" type="button" (click)="estadoCambiado.emit({ id: item.cita.id, estado: estadoCita.Cancelada })">
+        Cancelar
+      </button>
+    </div>
+  </div>
+</article>

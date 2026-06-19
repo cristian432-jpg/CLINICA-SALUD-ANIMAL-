@@ -1,0 +1,50 @@
+<form class="card card-soft bg-white p-4" [formGroup]="form" (ngSubmit)="agendar()">
+  <h2 class="h4 mb-3"><i class="bi bi-calendar-plus me-2 text-success"></i>Nueva cita</h2>
+
+  <div class="mb-3">
+    <label class="form-label required">Mascota</label>
+    <select class="form-select" formControlName="mascotaId">
+      <option *ngFor="let mascota of mascotas" [value]="mascota.id">{{ mascota.nombre }} - {{ mascota.especie }}</option>
+    </select>
+  </div>
+
+  <div class="row g-3">
+    <div class="col-md-6">
+      <label class="form-label required">Fecha</label>
+      <input class="form-control" type="date" formControlName="fecha" [min]="hoy">
+    </div>
+    <div class="col-md-6">
+      <label class="form-label required">Hora</label>
+      <input class="form-control" type="time" formControlName="hora">
+    </div>
+  </div>
+
+  <div class="alert alert-warning mt-3 py-2" *ngIf="form.errors?.['fechaPasada']">
+    La cita debe programarse en una fecha futura.
+  </div>
+  <div class="alert alert-warning mt-3 py-2" *ngIf="form.errors?.['fueraHorario']">
+    El horario permitido es de 08:00 a 18:59.
+  </div>
+
+  <div class="mb-3 mt-3">
+    <label class="form-label required">Motivo</label>
+    <textarea class="form-control" rows="3" formControlName="motivo" placeholder="Ej. Vacunación, consulta, control..."></textarea>
+  </div>
+
+  <div class="row g-3">
+    <div class="col-md-7">
+      <label class="form-label required">Veterinario</label>
+      <input class="form-control" formControlName="veterinario">
+    </div>
+    <div class="col-md-5">
+      <label class="form-label required">Prioridad</label>
+      <select class="form-select" formControlName="prioridad">
+        <option *ngFor="let prioridad of prioridades" [ngValue]="prioridad">{{ prioridad }}</option>
+      </select>
+    </div>
+  </div>
+
+  <button class="btn btn-vet mt-4 w-100" type="submit" [disabled]="!mascotas.length">
+    <i class="bi bi-check2-circle me-2"></i>Agendar cita
+  </button>
+</form>

@@ -1,0 +1,36 @@
+<div class="page-intro d-flex flex-column flex-lg-row justify-content-between gap-3 align-items-lg-end mb-4">
+  <div>
+    <span class="badge badge-soft mb-2">Módulo de historial</span>
+    <h1 class="h2 fw-bold mb-1">Historial clínico</h1>
+    <p class="text-secondary mb-0">Consulta diagnósticos, tratamientos y observaciones por mascota.</p>
+  </div>
+  <a class="btn btn-outline-success" routerLink="/mascotas"><i class="bi bi-person-hearts me-2"></i>Mascotas</a>
+</div>
+
+<div class="row g-3 mb-4" *ngIf="resumen$ | async as resumen">
+  <div class="col-md-4">
+    <div class="metric-card"><span>Atenciones</span><strong>{{ resumen.total }}</strong><small>registros clínicos</small></div>
+  </div>
+  <div class="col-md-4">
+    <div class="metric-card"><span>Último diagnóstico</span><strong class="metric-text">{{ resumen.ultimoDiagnostico }}</strong><small>más reciente</small></div>
+  </div>
+  <div class="col-md-4">
+    <div class="metric-card"><span>Veterinario</span><strong class="metric-text">{{ resumen.ultimoVeterinario }}</strong><small>responsable</small></div>
+  </div>
+</div>
+
+<div class="alert alert-success" *ngIf="mensaje"><i class="bi bi-check-circle me-2"></i>{{ mensaje }}</div>
+
+<div class="row g-4">
+  <div class="col-lg-5">
+    <app-historial-form
+      *ngIf="(mascotas$ | async) as mascotas"
+      [mascotas]="mascotas"
+      [mascotaSeleccionadaId]="(mascotaSeleccionadaId$ | async) || ''"
+      (atencionCreada)="registrar($event)">
+    </app-historial-form>
+  </div>
+  <div class="col-lg-7">
+    <app-historial-timeline [registros]="(historialFiltrado$ | async) || []"></app-historial-timeline>
+  </div>
+</div>
